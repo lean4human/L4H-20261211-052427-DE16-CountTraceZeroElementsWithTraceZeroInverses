@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m\\ge 5$ be an odd integer and let $K=\\mathbb{F}_{2^m}$. Write",
+      "id": "field-and-degree",
+      "lean_fragment": "  ∀ (m : ℕ), 5 ≤ m → Odd m →\n    ∀ (K : Type) [Field K] [Fintype K] [CharP K 2],\n      Fintype.card K = 2 ^ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m\\ge 5$ be an odd integer and let $K=\\mathbb{F}_{2^m}$. Write\n$$\nT_m(w)=\\sum_{i=0}^{m-1}w^{2^i}\n$$\nfor the absolute trace from $K$ to $\\mathbb{F}_2$.",
+      "id": "absolute-trace",
+      "lean_fragment": "      let absoluteTrace : K → K := fun w =>\n        Finset.sum (Finset.range m) (fun i => w ^ (2 ^ i : ℕ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine, for every such $m$, the number of parameters\n$$\nN_m=\\#\\{w\\in K^\\times : T_m(w)=0,\\ T_m(w^{-1})=0\\}.\n$$",
+      "id": "counted-parameters",
+      "lean_fragment": "      let parameterCount : ℕ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give the exact count by establishing the following formula. Let $(a_j)_{j\\ge 0}$ be the integer sequence defined by\n$$\na_0=2,\\qquad a_1=-1,\\qquad a_{j+2}=-a_{j+1}-2a_j\\quad(j\\ge 0).\n$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "  let frobeniusSum : ℕ → ℤ := fun m =>\n    (Nat.rec (motive := fun _ => ℤ × ℤ) (2, -1)\n      (fun _ pair => (pair.2, -pair.2 - 2 * pair.1)) m).1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then prove that\n$$\n4N_m=2^m-3-a_m.\n$$",
+      "id": "exact-count",
+      "lean_fragment": "        Nat.card { w : K // w ≠ 0 ∧ absoluteTrace w = 0 ∧ absoluteTrace (w⁻¹) = 0 }",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b977ecd8c305939e946d3f1f9e45610162f7ee1d",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for the exact cardinality in every odd degree at least five. It states a counting formula using an integer sequence specified by two initial values and a second order recurrence.",
+      "credit": "Daniele Bartoli and Pantelimon Stănică defined the family in Theorem Two dot Four and asked for its parameter count in the final paragraph of Section Eight. Their appendix enumerated ten parameters in degree five. The frozen manuscript specifies a general answer in terms of an elliptic curve Frobenius sequence.",
+      "motivation": "The trace family of reduced APN permutations is indexed by nonzero field elements whose absolute traces and whose inverses’ absolute traces both vanish. An exact count measures the number of available parameters in each allowed odd degree.",
+      "statement": "Determine, for every such $m$, the number of parameters\n$$\nN_m=\\#\\{w\\in K^\\times : T_m(w)=0,\\ T_m(w^{-1})=0\\}.\n$$\nGive the exact count by establishing the following formula. Let $(a_j)_{j\\ge 0}$ be the integer sequence defined by\n$$\na_0=2,\\qquad a_1=-1,\\qquad a_{j+2}=-a_{j+1}-2a_j\\quad(j\\ge 0).\n$$\nThen prove that\n$$\n4N_m=2^m-3-a_m.\n$$",
+      "title": "Counting elements of trace zero with inverses of trace zero"
+    },
+    "zh": {
+      "contribution": "本题求所有至少为五的奇数扩张次数中合格参数的精确个数。计数公式采用由两个初值和一个二阶递推式确定的整数数列。",
+      "credit": "Daniele Bartoli 和 Pantelimon Stănică 在定理二点四中定义迹参数族，在第八节末段提出参数计数问题，并在附录中枚举出五次扩张时的十个合格参数。冻结原稿借助椭圆曲线的弗罗贝尼乌斯数列写出一般计数式。",
+      "motivation": "约化 APN 置换的迹参数族以非零域元素为参数，要求该元素及其乘法逆元的绝对迹均为零。精确计数给出每个允许的奇数扩张次数中可用参数的个数。",
+      "statement": "对上述每个 $m$，求满足条件的参数个数\n$$\nN_m=\\#\\{w\\in K^\\times : T_m(w)=0,\\ T_m(w^{-1})=0\\}.\n$$\n为给出精确计数，令整数数列 $(a_j)_{j\\ge 0}$ 由下列初值和递推式定义\n$$\na_0=2,\\qquad a_1=-1,\\qquad a_{j+2}=-a_{j+1}-2a_j\\quad(j\\ge 0).\n$$\n证明\n$$\n4N_m=2^m-3-a_m.\n$$",
+      "title": "绝对迹与逆元的绝对迹均为零的参数计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052427-DE16-CountTraceZeroElementsWithTraceZeroInverses",
+  "review_scope": {
+    "boundary_cases": "Degree five is the first admitted degree. Zero is excluded from the parameter set. The two starting sequence values fix both the sign and the indexing convention. The degree five equality reproduces the ten documented parameters.",
+    "correspondence": {
+      "conclusion": "The frozen equality gives the exact parameter cardinality for every allowed degree. It specifies the answer through the integer recurrence and has the direction of a positive equality to establish.",
+      "correspondence": "The sum in Lean is the absolute trace polynomial viewed in the ambient finite field. The prime field embeds there with the same zero. The subtype implements the parameter set, and recursion on consecutive pairs implements the proposed sequence.",
+      "definitions": "The two tests use the absolute trace polynomial evaluated on a nonzero element and on its multiplicative inverse. The natural cardinality counts all elements in the subtype. The recurrence defines an auxiliary signed integer sequence.",
+      "hypotheses": "The extension degree is odd and at least five. Lean quantifies over characteristic two finite fields with two to the power of that degree many elements, which are presentations of the field in the paper.",
+      "reviewer": "site-review-lDb5ICjAfc_yIA_TXZmoMxPE-vXws5od8aNNSOoxb2s",
+      "scope": "The count is the first explicit question about the trace parameters in the final paragraph. The same paragraph separately asks how field automorphisms act on those parameters. The authors give the degree five count in the appendix, and the general recurrence is a formulation of the answer supplied in the frozen manuscript.",
+      "source_statement": "The final paragraph on page Twenty Three explicitly asks how many parameters in the trace family satisfy both trace conditions. Theorem Two dot Four, page Five, fixes the family and its mathematical premises."
+    },
+    "dependencies": "The mathematical source is Theorem Two dot Four and its trace definition, together with the counting question in the final paragraph of Section Eight. The Lean statement imports Mathlib and needs no declared solution or critical-point certificate to state the claim.",
+    "domains": "The extension degree and sequence indices are natural numbers. The parameter lies in the multiplicative group of a finite field of characteristic two. The sequence and final equality use integers.",
+    "nonvacuity": "A finite field of the required size exists for each allowed extension degree. The paper gives ten concrete admissible parameters at degree five, and the cardinality is defined even for an empty subtype.",
+    "preparer": "site-publication-b977ecd8c305939e946d3f1f9e45610162f7ee1d",
+    "reviewer": "site-review-lDb5ICjAfc_yIA_TXZmoMxPE-vXws5od8aNNSOoxb2s",
+    "source_sha256": "fd2a042ad449bea40e2fba9b86631899f0a93aecd81dea47ee38b34fdc710f55",
+    "target_digest": "704e46cdc883f16bf8e2d5c133f8061b1f3f737c7de0aab006afd170b9d49dbd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniele Bartoli",
+      "Pantelimon Stănică"
+    ],
+    "locator": "Section Eight, final paragraph, page Twenty Three. The trace family is defined in Theorem Two dot Four, page Five.",
+    "path": "README.md",
+    "prior_credit": "Daniele Bartoli and Pantelimon Stănică posed the counting question and defined the trace family. Their appendix reports the count in dimension five. The general counting formula used in this target follows from the Frobenius point-count formula for an elliptic curve.",
+    "revision": "b977ecd8c305939e946d3f1f9e45610162f7ee1d",
+    "sha256": "fd2a042ad449bea40e2fba9b86631899f0a93aecd81dea47ee38b34fdc710f55"
+  },
+  "source_digest": "fd2a042ad449bea40e2fba9b86631899f0a93aecd81dea47ee38b34fdc710f55",
+  "sources": {
+    "README.md": {
+      "sha256": "fd2a042ad449bea40e2fba9b86631899f0a93aecd81dea47ee38b34fdc710f55"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let frobeniusSum : ℕ → ℤ := fun m =>\n    (Nat.rec (motive := fun _ => ℤ × ℤ) (2, -1)\n      (fun _ pair => (pair.2, -pair.2 - 2 * pair.1)) m).1\n  ∀ (m : ℕ), 5 ≤ m → Odd m →\n    ∀ (K : Type) [Field K] [Fintype K] [CharP K 2],\n      Fintype.card K = 2 ^ m →\n      let absoluteTrace : K → K := fun w =>\n        Finset.sum (Finset.range m) (fun i => w ^ (2 ^ i : ℕ))\n      let parameterCount : ℕ :=\n        Nat.card { w : K // w ≠ 0 ∧ absoluteTrace w = 0 ∧ absoluteTrace (w⁻¹) = 0 }\n      4 * (parameterCount : ℤ) = (2 : ℤ) ^ m - 3 - frobeniusSum m\n",
+    "state": "preparing",
+    "target_digest": "704e46cdc883f16bf8e2d5c133f8061b1f3f737c7de0aab006afd170b9d49dbd"
+  },
+  "target_id": "proposition"
+}
