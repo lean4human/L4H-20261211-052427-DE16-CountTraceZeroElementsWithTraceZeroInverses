@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-052427-DE16-CountTraceZeroElementsWithTraceZeroInverses",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine, for every such $m$, the number of parameters\n$$\nN_m=\\#\\{w\\in K^\\times : T_m(w)=0,\\ T_m(w^{-1})=0\\}.\n$$\nGive the exact count by establishing the following formula. Let $(a_j)_{j\\ge 0}$ be the integer sequence defined by\n$$\na_0=2,\\qquad a_1=-1,\\qquad a_{j+2}=-a_{j+1}-2a_j\\quad(j\\ge 0).\n$$\nThen prove that\n$$\n4N_m=2^m-3-a_m.\n$$",
+          "title": "Counting elements of trace zero with inverses of trace zero",
+          "value": "The exact count determines the number of admissible trace parameters in each odd dimension at least five. It links the simultaneous trace conditions to an elliptic curve point count."
+        },
+        "zh": {
+          "statement": "对上述每个 $m$，求满足条件的参数个数\n$$\nN_m=\\#\\{w\\in K^\\times : T_m(w)=0,\\ T_m(w^{-1})=0\\}.\n$$\n为给出精确计数，令整数数列 $(a_j)_{j\\ge 0}$ 由下列初值和递推式定义\n$$\na_0=2,\\qquad a_1=-1,\\qquad a_{j+2}=-a_{j+1}-2a_j\\quad(j\\ge 0).\n$$\n证明\n$$\n4N_m=2^m-3-a_m.\n$$",
+          "title": "绝对迹与逆元的绝对迹均为零的参数计数",
+          "value": "精确计数给出每个至少为五的奇数维数中合格迹参数的个数，并把两个绝对迹条件同时成立的情形与椭圆曲线点数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniele Bartoli",
+          "Pantelimon Stănică"
+        ],
+        "locator": "Section Eight, final paragraph, page Twenty Three. The trace family is defined in Theorem Two dot Four, page Five.",
+        "path": "README.md",
+        "prior_credit": "Daniele Bartoli and Pantelimon Stănică posed the counting question and defined the trace family. Their appendix reports the count in dimension five. The general counting formula used in this target follows from the Frobenius point-count formula for an elliptic curve.",
+        "revision": "b977ecd8c305939e946d3f1f9e45610162f7ee1d",
+        "sha256": "fd2a042ad449bea40e2fba9b86631899f0a93aecd81dea47ee38b34fdc710f55"
+      },
+      "state": "preparing",
+      "target_digest": "704e46cdc883f16bf8e2d5c133f8061b1f3f737c7de0aab006afd170b9d49dbd"
+    }
+  }
 }
